@@ -392,6 +392,7 @@ body.locked #home,body.locked #rail,body.locked #set,body.locked #opening,body.l
  <div class="rsep"></div>
  <div id="rlist" role="tablist" aria-orientation="vertical"></div>
  <div class="rbot">
+  <button class="ri" id="r-set" data-ia="set.title"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span class="rn" data-i="set.title"></span></button>
   <button class="ri" id="r-split" data-ia="split.t"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></svg><span class="rn" data-i="split.t"></span></button>
   <button class="ri" id="r-wide" data-ia="set.rail"><svg class="ic" viewBox="0 0 24 24" id="r-wide-i"><path d="M9 6l6 6-6 6"/></svg><span class="rn" data-i="rail.less"></span></button>
  </div>
@@ -550,6 +551,7 @@ function placeDivider() {
 }
 $('r-home').onclick = function () { lareon.show('home'); };
 $('r-split').onclick = function () { lareon.splitToggle(); };
+$('r-set').onclick = function () { $('set').hidden ? openSet() : closeSet(); };
 $('r-wide').onclick = function () { var on = !document.body.classList.contains('wide'); railWide(on); put({ railWide: on }); };
 $('nb').onclick = function () { lareon.nav('back'); }; $('nf').onclick = function () { lareon.nav('fwd'); }; $('nr').onclick = function () { lareon.nav('reload'); };
 $('divider').onpointerdown = function (e) { e.preventDefault(); $('divider').classList.add('drag'); lareon.splitDrag(true); };
