@@ -25,9 +25,25 @@ body{position:relative;text-shadow:none!important}
 #pill .n{font:500 11px var(--mono);color:#a9a4c0;flex:none}
 #stop{flex:none;font:600 13px var(--sans);color:#fff;background:#e0324f;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
 #stop:hover{background:#ff4563}
+#pill .k{font-weight:700;background:linear-gradient(90deg,#ffb347,#ff7c1f 45%,#ff4f7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#card{position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(440px,88vw);padding:12px 14px;background:rgba(20,17,30,.94);color:#e9e6f5;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);backdrop-filter:blur(16px);font:500 13px/1.4 var(--sans);z-index:6;display:none;animation:drop .35s cubic-bezier(.22,1,.36,1) both}
+#card.on{display:block}
+#plan{margin:0;padding:0;list-style:none}
+#plan li{display:flex;gap:9px;align-items:flex-start;padding:4px 0;color:#a9a4c0}
+#plan li i{flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;border:1.5px solid #4a4560;box-sizing:border-box}
+#plan li.ok{color:#cfe9da}#plan li.ok i{border:0;background:#5fd39a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102018' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/11px no-repeat}
+#plan li.now{color:#fff}#plan li.now i{border-color:#ffb347;box-shadow:0 0 0 3px rgba(255,179,71,.2);animation:pulse2 1.2s ease-in-out infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 6px rgba(255,179,71,.08)}}
+#ask{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+#ask.on{display:block}#ask b{display:block;color:#ffcf7a;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+#ask p{margin:0 0 4px;color:#fff}#ask code{display:block;margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.06);font:12px var(--mono);white-space:pre-wrap;color:#d9d4ea}
+#ask .bt{display:flex;gap:8px;margin-top:8px}
+#ask button{flex:1;height:34px;border-radius:999px;border:0;font:600 13px var(--sans);cursor:pointer}
+#allow{background:linear-gradient(90deg,#ffb347,#ff7c1f 45%,#ff4f7a);color:#1a0f0a}#deny{background:rgba(255,255,255,.08);color:#fff}
 </style></head><body>
 <div class="edge"></div>
-<div id="pill"><img src="../build/art/aster-logo.svg" alt=""><div class="t"><b>Aster is using your computer</b><span id="say">Looking at your screen…</span></div><span class="n" id="n"></span><button id="stop" title="Stop (Esc)">Stop</button></div>
+<div id="pill"><img src="../build/art/aster-logo.svg" alt=""><div class="t"><b><span class="k">Autopilot</span> · Aster is using your computer</b><span id="say">Looking at your screen…</span></div><span class="n" id="n"></span><button id="stop" title="Stop (Esc)">Stop</button></div>
+<div id="card"><ul id="plan"></ul><div id="ask"><b>Aster needs your OK</b><p id="askt"></p><code id="askc"></code><div class="bt"><button id="allow" type="button">Allow</button><button id="deny" type="button">Stop</button></div></div></div>
 <div id="cur" class="hide"><div class="ring"></div><svg width="26" height="30" viewBox="0 0 26 30"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset=".55" stop-color="#ff6fa0"/><stop offset="1" stop-color="#b47cff"/></linearGradient></defs><path d="M3 2 L3 24 L9 18.5 L13.2 27.5 L17 25.8 L12.9 17 L21 17 Z" fill="url(#g)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="lab" id="lab">Aster</div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -35,8 +51,12 @@ lareon.onAgent(function(v){
  if(v.say!=null)$('say').textContent=v.say;
  if(v.n!=null)$('n').textContent=v.n?('step '+v.n):'';
  if(v.x!=null){var c=$('cur');c.classList.remove('hide');c.style.transform='translate('+v.x+'px,'+v.y+'px)';$('lab').textContent=v.label||'Aster'}
+ if(v.plan!==undefined){var pl=$('plan');pl.innerHTML='';(v.plan||[]).forEach(function(t,i){var li=document.createElement('li');li.className=i<(v.cur||0)?'ok':i===(v.cur||0)?'now':'';li.innerHTML='<i></i><span></span>';li.lastChild.textContent=t;pl.appendChild(li)});$('card').classList.toggle('on',!!(v.plan&&v.plan.length)||$('ask').classList.contains('on'))}
+ if(v.ask!==undefined){var a=$('ask');a.classList.toggle('on',!!v.ask);if(v.ask){$('askt').textContent=v.ask.say||'';$('askc').textContent=v.ask.text?'It will type: '+v.ask.text:'';$('askc').style.display=v.ask.text?'':'none';$('card').classList.add('on')}else if(!$('plan').children.length)$('card').classList.remove('on')}
  if(v.click){var c2=$('cur');c2.classList.remove('click');void c2.offsetWidth;c2.classList.add('click')}
 });
 var p=$('pill');p.onmouseenter=function(){lareon.agentHover(true)};p.onmouseleave=function(){lareon.agentHover(false)};
 $('stop').onclick=function(){lareon.agentStop()};
+var c=$('card');c.onmouseenter=function(){lareon.agentHover(true)};c.onmouseleave=function(){if(!$('ask').classList.contains('on'))lareon.agentHover(false)};
+$('allow').onclick=function(){lareon.agentAnswer(true)};$('deny').onclick=function(){lareon.agentAnswer(false)};
 </script></body></html>

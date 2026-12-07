@@ -133,6 +133,7 @@ contextBridge.exposeInMainWorld('lareon', {
   noticeClose: () => ipcRenderer.send('notice:close'),
   onNotice: (cb) => ipcRenderer.on('notice:show', (_e, x) => cb(x)),
   agentStop: () => ipcRenderer.send('agent:stop'),
+  agentAnswer: (yes) => ipcRenderer.send('agent:answer', !!yes),
   agentHover: (on) => ipcRenderer.send('agent:hover', !!on),
   onShowShelf: (cb) => ipcRenderer.on('shelf:show', () => cb()),
   shelfList: () => ipcRenderer.invoke('shelf:list'),

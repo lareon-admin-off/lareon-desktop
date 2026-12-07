@@ -31,8 +31,8 @@ form button{font:inherit;font-size:13px;border:0;background:var(--grad);color:#f
 <div class="shot"><img id="img" alt="Your screen"></div>
 <div class="ch" id="ch"></div>
 <div id="log"></div>
-<form id="f"><input id="i" placeholder="Ask about your screen, or tell Aster what to do" autocomplete="off" maxlength="1500"><button type="submit">Ask</button><button type="button" id="do" class="do" title="Aster takes the cursor and does it (asks you first)"><svg width="13" height="15" viewBox="0 0 26 30"><path d="M3 2 L3 24 L9 18.5 L13.2 27.5 L17 25.8 L12.9 17 L21 17 Z" fill="currentColor"/></svg>Do it</button></form>
-<div class="ft">Ask: only this screenshot is sent, not saved. Do it: Aster asks first, then uses your mouse and keyboard until it's done or you press Esc.</div>
+<form id="f"><input id="i" placeholder="Ask about your screen, or tell Aster what to do" autocomplete="off" maxlength="1500"><button type="submit">Ask</button><button type="button" id="do" class="do" title="Aster takes the cursor and does it (asks you first)"><svg width="13" height="15" viewBox="0 0 26 30"><path d="M3 2 L3 24 L9 18.5 L13.2 27.5 L17 25.8 L12.9 17 L21 17 Z" fill="currentColor"/></svg>Autopilot</button></form>
+<div class="ft">Ask: only this screenshot is sent, not saved. Autopilot: Aster asks first, then uses your mouse and keyboard until it's done or you press Esc.</div>
 <script src="vendor/katex/katex.min.js"></script><script src="md.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)},H=[],busy=false;
@@ -52,8 +52,8 @@ lareon.onScreenShot(function(src){doLock();$('img').src=src;H=[];$('log').innerH
 $('f').onsubmit=function(e){e.preventDefault();var v=$('i').value.trim();if(!v)return;$('i').value='';ask(v)};
 $('do').onclick=function(){var v=$('i').value.trim();if(!v){$('i').placeholder='Tell Aster what to do, e.g. Open Ridge and find coffee near me';$('i').focus();return}
  add('q',esc(v));var w=add('a busy','Waiting for your OK…');
- lareon.agentStart(v).then(function(r){if(r&&r.ok){w.remove();$('i').value='';return}w.className='a';w.textContent=r&&r.error==='verify'?'Do it is for verified Larsonian citizens.':r&&r.error==='cancel'?'Okay, Aster won\u2019t touch anything.':r&&r.error==='signin'?'Sign in to Lareon to use this.':(r&&r.error)||'Aster couldn\u2019t start.'})};
-function doLock(){if(lareon.asterVerified)lareon.asterVerified().then(function(v){var b=$('do');if(!b)return;b.classList.toggle('lk',v===false);b.title=v===false?'Do it is for verified Larsonian citizens':'Aster takes the cursor and does it (asks you first)'})}
+ lareon.agentStart(v).then(function(r){if(r&&r.ok){w.remove();$('i').value='';return}w.className='a';w.textContent=r&&r.error==='verify'?'Autopilot is for verified Larsonian citizens.':r&&r.error==='cancel'?'Okay, Aster won\u2019t touch anything.':r&&r.error==='signin'?'Sign in to Lareon to use this.':(r&&r.error)||'Aster couldn\u2019t start.'})};
+function doLock(){if(lareon.asterVerified)lareon.asterVerified().then(function(v){var b=$('do');if(!b)return;b.classList.toggle('lk',v===false);b.title=v===false?'Autopilot is for verified Larsonian citizens':'Aster takes the cursor and does it (asks you first)'})}
 doLock();
 lareon.onAgentLog(function(v){var d=document.createElement('div');d.className='st'+(v.done?' end':'');d.innerHTML=(v.n?'<i>'+v.n+'</i>':'')+'<span>'+esc(v.say||'')+'</span>';$('log').appendChild(d);d.scrollIntoView({block:'end'})});
 $('again').onclick=function(){lareon.screenAgain()};
